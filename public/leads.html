@@ -1,0 +1,440 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Leads | ClientSphere</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+    <img src="images/clientsphare.jpeg" alt="ClientSphere Logo">
+    <span>ClientSphere</span>
+</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="index.html" class="nav-link">
+                <i class="fas fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="leads.html" class="nav-link active">
+                <i class="fas fa-users"></i>
+                <span>Manage Leads</span>
+            </a>
+
+            <a href="#addLeadForm" class="nav-link">
+                <i class="fas fa-user-plus"></i>
+                <span>Add New Lead</span>
+            </a>
+
+        </nav>
+
+
+        
+<div class="sidebar-bottom">
+
+    <div class="admin-profile">
+
+        <img src="images/admin.png" alt="Admin Profile"
+             class="admin-avatar">
+
+        <div>
+            <h4>Admin User</h4>
+            <p>Administrator</p>
+        </div>
+
+    </div>
+
+</div>
+
+
+            </div>
+
+
+            <button class="logout-btn" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div>
+                    <h2>Manage Leads</h2>
+                    <p>Manage and track all your clients.</p>
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <span id="currentDate"></span>
+
+                <div class="top-avatar">A</div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- Page Content -->
+        <section class="dashboard-content">
+
+
+            <!-- Page Heading -->
+            <div class="page-heading">
+
+                <div>
+                    <h2>All Leads</h2>
+                    <p>View, organize and manage your client leads.</p>
+                </div>
+
+                <button class="primary-btn"
+                        onclick="document.getElementById('addLeadForm').scrollIntoView({behavior:'smooth'})">
+
+                    <i class="fas fa-plus"></i>
+                    Add New Lead
+
+                </button>
+
+            </div>
+
+
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+
+
+                <div class="stat-card">
+
+                    <div class="stat-info">
+                        <p>Total Leads</p>
+                        <h3 id="totalLeads">0</h3>
+                    </div>
+
+                    <div class="stat-icon blue">
+                        <i class="fas fa-users"></i>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-info">
+                        <p>New Leads</p>
+                        <h3 id="newLeads">0</h3>
+                    </div>
+
+                    <div class="stat-icon orange">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-info">
+                        <p>Contacted</p>
+                        <h3 id="contactedLeads">0</h3>
+                    </div>
+
+                    <div class="stat-icon purple">
+                        <i class="fas fa-phone"></i>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-info">
+                        <p>Converted</p>
+                        <h3 id="convertedLeads">0</h3>
+                    </div>
+
+                    <div class="stat-icon green">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Lead Directory -->
+            <div class="table-section">
+
+
+                <div class="section-header">
+
+                    <div>
+                        <h3>Lead Directory</h3>
+                        <p>All registered client information.</p>
+                    </div>
+
+                </div>
+
+
+
+                <!-- Search and Filter -->
+                <div class="lead-controls">
+
+                    <div class="search-box">
+
+                        <i class="fas fa-search"></i>
+
+                        <input type="text"
+                               id="searchLead"
+                               placeholder="Search by name, email or source...">
+
+                    </div>
+
+
+                    <select id="statusFilter">
+
+                        <option value="all">All Status</option>
+                        <option value="new">New</option>
+                        <option value="contacted">Contacted</option>
+                        <option value="converted">Converted</option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- Leads Table -->
+                <div class="table-responsive">
+
+                    <table class="leads-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Client Name</th>
+                                <th>Email Address</th>
+                                <th>Source</th>
+                                <th>Status</th>
+                                <th>Follow-up Date</th>
+                                <th>Actions</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="leadsTableBody">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Add New Lead Form -->
+            <div class="table-section add-lead-section"
+                 id="addLeadForm">
+
+
+                <div class="section-header">
+
+                    <div>
+                        <h3>Add New Lead</h3>
+                        <p>Enter new client information below.</p>
+                    </div>
+
+                </div>
+
+
+
+                <form id="leadForm">
+
+
+                    <div class="form-grid">
+
+
+                        <div class="form-group">
+
+                            <label for="clientName">
+                                Client Name *
+                            </label>
+
+                            <input type="text"
+                                   id="clientName"
+                                   placeholder="Enter client name"
+                                   required>
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+                            <label for="clientEmail">
+                                Email Address *
+                            </label>
+
+                            <input type="email"
+                                   id="clientEmail"
+                                   placeholder="Enter email address"
+                                   required>
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+                            <label for="clientPhone">
+                                Phone Number
+                            </label>
+
+                            <input type="tel"
+                                   id="clientPhone"
+                                   placeholder="Enter phone number">
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+                            <label for="leadSource">
+                                Lead Source *
+                            </label>
+
+                            <select id="leadSource" required>
+
+                                <option value="">Select Source</option>
+                                <option value="Website">Website</option>
+                                <option value="Facebook">Facebook</option>
+                                <option value="LinkedIn">LinkedIn</option>
+                                <option value="Referral">Referral</option>
+                                <option value="Other">Other</option>
+
+                            </select>
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+                            <label for="leadStatus">
+                                Lead Status
+                            </label>
+
+                            <select id="leadStatus">
+
+                                <option value="new">New</option>
+                                <option value="contacted">Contacted</option>
+                                <option value="converted">Converted</option>
+
+                            </select>
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+                            <label for="followUpDate">
+                                Follow-up Date
+                            </label>
+
+                            <input type="date"
+                                   id="followUpDate">
+
+                        </div>
+
+
+
+                        <div class="form-group full-width">
+
+                            <label for="leadNotes">
+                                Notes
+                            </label>
+
+                            <textarea id="leadNotes"
+                                      rows="4"
+                                      placeholder="Write client notes..."></textarea>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <button type="submit" class="primary-btn">
+
+                        <i class="fas fa-save"></i>
+                        Save Lead
+
+                    </button>
+
+
+                </form>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- Footer -->
+        <footer class="footer">
+
+            <p>© 2026 ClientSphere. All Rights Reserved.</p>
+
+        </footer>
+
+
+    </main>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

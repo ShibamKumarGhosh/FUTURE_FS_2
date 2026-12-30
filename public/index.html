@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ClientSphere | Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+    <img src="images/clientsphare.jpeg" alt="ClientSphere Logo">
+    <span>ClientSphere</span>
+</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="index.html" class="nav-link active">
+                <i class="fas fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="leads.html" class="nav-link">
+                <i class="fas fa-users"></i>
+                <span>Manage Leads</span>
+            </a>
+
+            <a href="leads.html#addLeadForm" class="nav-link">
+                <i class="fas fa-user-plus"></i>
+                <span>Add New Lead</span>
+            </a>
+
+        </nav>
+
+        
+<div class="sidebar-bottom">
+
+    <div class="admin-profile">
+
+        <img src="images/admin.png" alt="Admin Profile"
+             class="admin-avatar">
+
+        <div>
+            <h4>Admin User</h4>
+            <p>Administrator</p>
+        </div>
+
+    </div>
+
+</div>
+
+
+            <button class="logout-btn" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div>
+                    <h2>Dashboard</h2>
+                    <p>Welcome back! Here's your business overview.</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <span id="currentDate"></span>
+
+                <div class="top-avatar">A</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Dashboard Content -->
+        <section class="dashboard-content">
+
+            <div class="page-heading">
+
+                <div>
+                    <h2>Dashboard Overview</h2>
+                    <p>Track your clients and business performance.</p>
+                </div>
+
+                <a href="leads.html#addLeadForm"
+                   class="primary-btn"
+                   style="text-decoration:none;">
+
+                    <i class="fas fa-plus"></i>
+                    Add New Lead
+
+                </a>
+
+            </div>
+
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-info">
+                        <p>Total Leads</p>
+                        <h3 id="totalLeads">0</h3>
+                    </div>
+
+                    <div class="stat-icon blue">
+                        <i class="fas fa-users"></i>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-info">
+                        <p>New Leads</p>
+                        <h3 id="newLeads">0</h3>
+                    </div>
+
+                    <div class="stat-icon orange">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-info">
+                        <p>Contacted Leads</p>
+                        <h3 id="contactedLeads">0</h3>
+                    </div>
+
+                    <div class="stat-icon purple">
+                        <i class="fas fa-phone"></i>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-info">
+                        <p>Converted Leads</p>
+                        <h3 id="convertedLeads">0</h3>
+                    </div>
+
+                    <div class="stat-icon green">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Recent Leads -->
+            <div class="table-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <h3>Recent Leads</h3>
+                        <p>Recently added client information.</p>
+                    </div>
+
+                    <a href="leads.html"
+                       style="color:#4169e1;text-decoration:none;font-size:12px;font-weight:600;">
+
+                        View All <i class="fas fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+
+                <div class="table-responsive">
+
+                    <table class="leads-table">
+
+                        <thead>
+                            <tr>
+                                <th>Client Name</th>
+                                <th>Email Address</th>
+                                <th>Source</th>
+                                <th>Status</th>
+                                <th>Follow-up Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentLeads">
+
+                            <tr>
+                                <td>
+                                    <div class="client-info">
+                                        <div class="client-avatar">RK</div>
+                                        <span>Rahul Kumar</span>
+                                    </div>
+                                </td>
+
+                                <td>rahul@gmail.com</td>
+                                <td>Website</td>
+
+                                <td>
+                                    <span class="status-badge new">New</span>
+                                </td>
+
+                                <td>05 Jan 2027</td>
+                            </tr>
+
+
+                            <tr>
+                                <td>
+                                    <div class="client-info">
+                                        <div class="client-avatar">AS</div>
+                                        <span>Amit Sharma</span>
+                                    </div>
+                                </td>
+
+                                <td>amit@gmail.com</td>
+                                <td>Facebook</td>
+
+                                <td>
+                                    <span class="status-badge contacted">
+                                        Contacted
+                                    </span>
+                                </td>
+
+                                <td>08 Jan 2027</td>
+                            </tr>
+
+
+                            <tr>
+                                <td>
+                                    <div class="client-info">
+                                        <div class="client-avatar">SP</div>
+                                        <span>Soumya Paul</span>
+                                    </div>
+                                </td>
+
+                                <td>soumya@gmail.com</td>
+                                <td>LinkedIn</td>
+
+                                <td>
+                                    <span class="status-badge converted">
+                                        Converted
+                                    </span>
+                                </td>
+
+                                <td>10 Jan 2027</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- Bottom Cards -->
+            <div class="stats-grid">
+
+                <div class="table-section">
+
+                    <div class="section-header">
+                        <div>
+                            <h3>Lead Management</h3>
+                            <p>Manage your client information.</p>
+                        </div>
+                    </div>
+
+                    <a href="leads.html"
+                       class="primary-btn"
+                       style="text-decoration:none;">
+
+                        <i class="fas fa-users"></i>
+                        Manage Leads
+
+                    </a>
+
+                </div>
+
+
+                <div class="table-section">
+
+                    <div class="section-header">
+                        <div>
+                            <h3>Quick Actions</h3>
+                            <p>Add new clients to your CRM.</p>
+                        </div>
+                    </div>
+
+                    <a href="leads.html#addLeadForm"
+                       class="primary-btn"
+                       style="text-decoration:none;">
+
+                        <i class="fas fa-plus"></i>
+                        Create New Lead
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2026 ClientSphere. All Rights Reserved.</p>
+        </footer>
+
+    </main>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
+
